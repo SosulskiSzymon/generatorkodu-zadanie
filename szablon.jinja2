@@ -1,0 +1,16 @@
+import struct
+
+class {{ nazwa_klasy }}:
+    def __init__(self, {% for pole in pola %}{{ pole.nazwa }}{% if not loop.last %}, {% endif %}{% endfor %}):
+{% for pole in pola %}        self.{{ pole.nazwa }} = {{ pole.nazwa }}
+{% endfor %}
+
+    def serializuj(self):
+        # Pakowanie do formatu binarnego
+        return struct.pack("{{ format_binarny }}", {% for pole in pola %}self.{{ pole.nazwa }}{% if not loop.last %}, {% endif %}{% endfor %})
+
+    @staticmethod
+    def deserializuj(dane):
+        # Rozpakowywanie z formatu binarnego
+        rozpakowane = struct.unpack("{{ format_binarny }}", dane)
+        return {{ nazwa_klasy }}(*rozpakowane)

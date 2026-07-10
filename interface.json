@@ -1,0 +1,5 @@
+{
+	"nazwa_klasy": "Punkt",
+	"format_binarny": "ii",
+	"pola": [{ "nazwa": "x" }, { "nazwa": "y" }]
+}
